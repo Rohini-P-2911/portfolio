@@ -1,0 +1,131 @@
+/* ===== Owner-only controls ===== */
+body:not(.owner) .own{display:none!important}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--inv);color:var(--inv-text);padding:12px 22px;font-size:12px;z-index:900;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1}
+.mini{border:1px solid var(--line);background:var(--card);color:var(--text);font-size:10px;letter-spacing:.06em;padding:8px 12px;cursor:pointer;transition:.25s;display:inline-flex;gap:6px;align-items:center}
+.mini:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.owner-btn{background:none;border:0;color:var(--muted);font-size:10px;letter-spacing:.12em;cursor:pointer;text-transform:uppercase}
+.owner-bar{position:fixed;right:20px;bottom:20px;z-index:400;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:90vw}
+.photo-tools{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:6px}
+/* project filters */
+.project-filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 38px}
+.project-filters button{border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 24px;border-radius:40px;font-size:13px;transition:.3s}
+.project-filters button:hover{border-color:var(--accent)}
+.project-filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.project-card.is-hidden{display:none}
+/* project image / tools */
+.art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s}
+.project-card:hover .art-img{transform:scale(1.05)}
+.project-art.has-img>*:not(.art-img):not(.art-label):not(small):not(.card-tools){display:none!important}
+.project-art.has-img>img:not(.art-img){display:none}
+.project-art.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 40%,rgba(0,0,0,.5));pointer-events:none}
+.project-art.has-img .art-label,.project-art.has-img small{color:#fff;z-index:2;text-shadow:0 1px 8px #000}
+.card-tools{position:absolute;top:10px;right:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.visit-link{font-size:10px;letter-spacing:.08em;border-bottom:1px solid var(--accent);color:var(--accent);margin-right:12px;white-space:nowrap}
+.project-meta{gap:10px}
+.project-meta .meta-right{display:flex;align-items:center}
+.project-card.visible{transition:opacity .8s,transform .18s ease-out}
+.project-card{transform-style:preserve-3d}
+/* certificates */
+.certificate-gallery{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.certificate-preview-card{background:var(--card);transition:transform .3s}
+.certificate-preview-card:hover{transform:translateY(-5px)}
+.cert-actions{display:flex;gap:6px;margin-top:10px}
+.cert-actions .mini{padding:6px 10px}
+.certificate-section-open .certificate-upload-panel{border-style:solid}
+.lightbox{position:fixed;inset:0;z-index:800;background:#000d;display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox img,.lightbox iframe{max-width:100%;max-height:100%;background:#fff;border:0}
+.lightbox iframe{width:min(900px,100%);height:100%}
+.lightbox button{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font-size:38px;cursor:pointer}
+.resume-owner{margin-top:26px;padding-top:18px;border-top:1px dashed #ffffff44;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px}
+/* theme switcher */
+.theme-fab{position:fixed;left:20px;bottom:20px;z-index:400}
+.theme-fab>button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;box-shadow:0 8px 24px #0003;transition:transform .3s}
+.theme-fab>button:hover{transform:rotate(25deg) scale(1.08)}
+.theme-panel{position:absolute;left:0;bottom:58px;background:var(--card);border:1px solid var(--line);padding:14px;width:210px;display:none;box-shadow:0 18px 40px #0003}
+.theme-panel.open{display:block}
+.theme-panel p{font-size:9px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px}
+.theme-panel button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--text);font-size:12px;padding:7px 6px;text-align:left}
+.theme-panel button:hover,.theme-panel button.on{background:var(--paper)}
+.theme-panel i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+/* 3D cursor */
+.cursor-ring{position:fixed;left:0;top:0;width:38px;height:38px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:299;display:none;transition:width .25s,height .25s,background .25s,opacity .3s;opacity:.8}
+.cursor-ring.big{width:70px;height:70px;background:color-mix(in srgb,var(--accent) 18%,transparent)}
+@media (pointer:fine){.cursor-ring{display:block}}
+.photo-frame{transition:transform .2s ease-out;transform-style:preserve-3d;will-change:transform}
+.hero-visual{perspective:1000px}
+@media(max-width:650px){.theme-fab{left:12px;bottom:12px}.owner-bar{right:10px;bottom:70px}.project-filters button{padding:9px 16px;font-size:12px}}
+
+/* ===== v3: logo, hero, photo, education, resume RP, contact ===== */
+.logo{font-family:"Cormorant Garamond",var(--serif);font-style:italic;font-weight:600;font-size:36px;letter-spacing:.01em;line-height:1;position:relative;transition:transform .35s}
+.logo:hover{transform:scale(1.08) rotate(-3deg);color:var(--accent)}
+.footer .logo{font-size:32px}
+.hello-line{font-weight:400;font-size:.62em;letter-spacing:-.02em;display:inline-block}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+h1 em.name-shine{font-family:"Cormorant Garamond",var(--serif);font-style:italic;font-weight:600;font-size:1.18em;letter-spacing:-.01em;position:relative;display:inline-block;
+ background:linear-gradient(100deg,var(--accent) 20%,color-mix(in srgb,var(--accent) 40%,#fff) 45%,var(--accent) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4.5s linear infinite}
+h1 em.name-shine::after{content:"";position:absolute;left:2%;bottom:.04em;height:3px;width:96%;background:var(--accent);border-radius:3px;transform-origin:left;animation:draw 1.4s .6s both cubic-bezier(.7,0,.2,1);-webkit-text-fill-color:initial}
+@keyframes shine{to{background-position:-220% 0}}@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* round animated background behind profile */
+.photo-disc{position:absolute;z-index:1;width:min(92%,420px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;
+ background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--accent) 75%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 55%,#000));
+ border-radius:50%;opacity:.9;box-shadow:0 30px 80px -20px color-mix(in srgb,var(--accent) 70%,transparent);animation:blob 9s ease-in-out infinite,discPulse 5s ease-in-out infinite}
+@keyframes blob{0%,100%{border-radius:50% 50% 50% 50%}25%{border-radius:56% 44% 48% 52%/50% 56% 44% 50%}50%{border-radius:46% 54% 56% 44%/54% 46% 54% 46%}75%{border-radius:52% 48% 44% 56%/46% 54% 50% 50%}}
+@keyframes discPulse{0%,100%{scale:1}50%{scale:1.06}}
+.photo-dot{position:absolute;z-index:3;border-radius:50%;background:var(--accent);animation:floaty 5s ease-in-out infinite}
+.dot-a{width:22px;height:22px;left:12%;top:16%}.dot-b{width:14px;height:14px;right:10%;bottom:22%;animation-delay:1.5s;opacity:.7}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -20px}}
+.photo-frame{animation:floatFrame 6s ease-in-out infinite}
+@keyframes floatFrame{0%,100%{translate:0 0}50%{translate:0 -14px}}
+/* education */
+.timeline-item{position:relative;padding-bottom:38px}.timeline-item .timeline-dot{left:-41px}
+.timeline-item:last-of-type{padding-bottom:6px}
+.score{display:inline-block;margin:14px 18px 0 0;font:15px var(--sans);color:var(--muted);letter-spacing:.08em}
+.score b{font:600 34px "Cormorant Garamond",var(--serif);color:var(--accent);margin-left:8px;letter-spacing:0}
+.score:not(:has(+ *)) {margin-bottom:0}
+body.owner [data-edit]{outline:1px dashed var(--accent);outline-offset:3px;cursor:text;min-width:40px;display:inline-block}
+.edit-hint{font-size:11px;color:var(--accent)!important;margin-top:10px}
+/* RP in section 07 */
+.resume-stamp{position:relative;font-family:"Cormorant Garamond",var(--serif)!important;font-style:italic;font-weight:600;color:transparent!important;border:0!important;animation:stampFloat 7s ease-in-out infinite}
+.resume-stamp::before{content:"";position:absolute;inset:0;border:1px dashed var(--inv-accent);border-radius:50%;opacity:.55;animation:spin 26s linear infinite}
+.resume-stamp::after{content:"";position:absolute;inset:14%;border:1px solid var(--inv-accent);border-radius:50%;opacity:.25;animation:discPulse 4s ease-in-out infinite}
+.rp-inner{position:relative;z-index:1;text-align:center}
+.rp-r,.rp-p{display:block;line-height:.74;background:linear-gradient(110deg,var(--inv-accent) 20%,#fff 48%,var(--inv-accent) 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;opacity:0;animation:rpIn 6.5s ease-in-out infinite,shine 5s linear infinite}
+.rp-p{animation-delay:.7s,0s;margin-left:.45em}
+@keyframes rpIn{0%{opacity:0;transform:translateY(40px) scale(.85);filter:blur(10px)}22%,68%{opacity:1;transform:none;filter:blur(0)}92%,100%{opacity:0;transform:translateY(-30px) scale(1.05);filter:blur(10px)}}
+@keyframes stampFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -16px;rotate:5deg}}
+/* Say hello */
+.contact-section{text-align:center;padding-top:130px;padding-bottom:140px;overflow:hidden}
+.say-hello{display:flex;flex-direction:column;align-items:center}
+.hello-title{font-size:clamp(70px,13vw,190px)!important;line-height:.95;margin:6px 0 22px}
+.hello-title em{font-family:"Cormorant Garamond",var(--serif);font-weight:600;font-style:italic;background:linear-gradient(100deg,var(--accent) 20%,color-mix(in srgb,var(--accent) 40%,#fff) 48%,var(--accent) 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4.5s linear infinite}
+.wave.big{font-size:.5em;vertical-align:.25em;margin-right:.1em}
+.say-hello .section-intro{margin:0 auto 38px}
+.hello-btn{position:relative;display:inline-flex;align-items:center;gap:16px;padding:20px 44px;border-radius:60px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;letter-spacing:.06em;transition:transform .35s,box-shadow .35s;box-shadow:0 20px 40px -15px var(--accent)}
+.hello-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--accent);animation:ping 2.4s ease-out infinite}
+.hello-btn:hover{transform:translateY(-6px) scale(1.05)}.hello-btn span{font-size:20px;transition:transform .3s}.hello-btn:hover span{transform:translate(4px,-4px)}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.say-hello .contact-social{justify-content:center;margin-top:48px}
+.say-hello .contact-social a{font-size:11px;border-bottom:1px solid var(--line);padding-bottom:4px;transition:.3s}.say-hello .contact-social a:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:650px){.logo{font-size:30px}.photo-disc{width:92%}.score b{font-size:28px}}
+
+/* ===== extra curricular / folder upload ===== */
+.folder-btn,.clear-all{margin-left:10px;vertical-align:middle}
+.clear-all{height:44px}
+#extracurricular .certificate-upload-panel{margin-top:0}
+
+/* no "ADD YOUR PHOTO HERE" box: hide the frame when there is no photo */
+.photo-placeholder{display:none!important}
+.hero-visual.no-photo .photo-frame{display:none}
+
+/* many themes: scrollable panel */
+.theme-panel{max-height:min(70vh,520px);overflow-y:auto;width:240px}
+.theme-panel p:not(:first-child){margin-top:12px}
+/* no photo = no shapes at all (frame, round background, dots) */
+.hero-visual.no-photo .photo-disc,.hero-visual.no-photo .photo-dot{display:none}
+.hero-visual.no-photo .orbit,.hero-visual.no-photo .hero-star{display:none}
+/* profile photo: no vertical rectangle - photo sits directly in the round background */
+.photo-frame{border-radius:50%!important;border:0!important;background:transparent!important;width:min(78%,350px)!important;height:auto!important;aspect-ratio:1/1}
+.photo-frame img{object-position:50% 14%}
